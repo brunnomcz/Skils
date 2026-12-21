@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@700&display=swap" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+  /* Paleta do estilo. Troque só aqui. Uma cor de destaque. */
+  :root {
+    --fundo: #06120C;      /* fundo da demo (no uso real é o vídeo da pessoa) */
+    --tinta: #FFFFFF;      /* legenda base */
+    --destaque: #B6FF2E;   /* a ÚNICA cor de destaque: palavra-herói, brilho, risco, seta */
+    --destaque-claro: #E9FFB8;
+    --sombra: rgba(0,0,0,.55);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--fundo); }
+  #palco { position: absolute; inset: 0; transform-origin: 50% 38%; }
+  #cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #fala { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #legendas { position: absolute; inset: 0; pointer-events: none; }
+  .cartela { position: absolute; left: 0; width: 1080px; display: none; text-align: center; }
+  .linha { position: relative; display: block; white-space: nowrap; line-height: 1; }
+  .w { display: inline-block; will-change: transform, filter, opacity; }
+  .l { display: inline-block; }
+  /* camadas de texto */
+  .base  { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 100%; font-size: 64px; letter-spacing: -0.01em; color: var(--tinta);
+           text-shadow: 0 0 18px rgba(255,255,255,.28), 0 3px 10px var(--sombra); }
+  .base .caps { font-stretch: 75%; font-weight: 900; font-size: 1.32em; text-transform: uppercase; letter-spacing: 0; }
+  .leve  { font-family: 'Archivo', sans-serif; font-weight: 400; font-stretch: 112%; font-size: 40px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--tinta);
+           text-shadow: 0 0 14px rgba(255,255,255,.25), 0 2px 8px var(--sombra); }
+  .heroi { font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 118px; text-transform: uppercase; letter-spacing: -0.035em;
+           background: linear-gradient(180deg, var(--destaque-claro) 0%, var(--destaque) 46%, color-mix(in srgb, var(--destaque) 70%, #000) 100%);
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .heroi-brilho { position: absolute; inset: 0; color: var(--destaque); filter: blur(26px); opacity: .75; z-index: -1; }
+  .serifa { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 128px; letter-spacing: -0.01em; color: var(--tinta);
+            text-shadow: 0 0 20px rgba(255,255,255,.35), 0 3px 10px var(--sombra); }
+  .serifa.acento { color: var(--destaque); text-shadow: 0 0 22px var(--destaque), 0 0 4px var(--destaque); }
+  .mao   { font-family: 'Caveat', cursive; font-weight: 700; font-size: 70px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta);
+           text-shadow: 0 0 16px rgba(255,255,255,.45); }
+  .vinheta { display: inline-block !important; font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 150px; text-transform: uppercase; color: var(--destaque);
+             text-shadow: 0 0 40px var(--destaque), 0 0 90px color-mix(in srgb, var(--destaque) 60%, transparent); }
+  svg.anot { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.anot path { fill: none; stroke: var(--destaque); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px var(--destaque)); }
+  svg.anot path.branco { stroke: var(--tinta); filter: drop-shadow(0 0 8px rgba(255,255,255,.6)); }
+  #vinheta-campo { position: absolute; inset: 0; display: none;
+    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--destaque) 22%, #000) 0%, #020602 70%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+  <div id="palco">
+    <canvas id="cv" width="1080" height="1920"></canvas>
+    <!-- No uso real: troque o canvas pelo vídeo da pessoa (veja o LEIA-ME):
+    <video id="fala" class="clip" src="media/fala.mp4" muted playsinline data-start="0" data-duration="14"></video> -->
+  </div>
+  <div id="vinheta-campo"></div>
+  <div id="legendas"></div>
+</div>
+<script src="motor.js"></script>
+</body>
+</html>

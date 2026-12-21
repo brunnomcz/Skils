@@ -29,4 +29,6 @@ window.ESTILOS = [
   { id: 'livro-pop-up', nome: 'Livro pop-up de papel', familia: 'Pôster e papel', chamada: 'Folhas de papel recortado pousam uma a uma; a pilha respira e se desmonta', duracao: 12, formato: '16:9', media: false, loop: true },
   { id: 'cartaz-risografia', nome: 'Cartazes em risografia', familia: 'Pôster e papel', chamada: 'Duas tintas fora de registro carimbando no compasso de 120 BPM', duracao: 12, formato: '16:9', media: false, loop: true },
   { id: 'cartaz-gritado', nome: 'Cartaz gritado', familia: 'Pôster e papel', chamada: 'Amarelo e preto; uma palavra gigante por batida, cortes secos, contagem 3 2 1', duracao: 12, formato: '16:9', media: false, loop: true },
+  // Legendas e fala
+  { id: 'legendas', nome: 'Legendas com destaque neon', familia: 'Legendas e fala', chamada: 'Comando "legendas": base branca palavra por palavra e frases-chave gigantes em neon, com risco, seta e vinheta', duracao: 14, formato: '9:16', media: false },
 ];

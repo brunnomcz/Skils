@@ -1,6 +1,6 @@
 ---
 name: claude-video
-description: Faz motion graphics com acabamento de estúdio no Claude Code, em português. A pessoa escolhe um estilo numa galeria de vídeos reais (ou cola uma referência própria), responde 5 perguntas e recebe o MP4. O Claude faz a perícia da referência (ritmo, paleta, traço, movimentos de assinatura, medidos em números), mostra cards parados para aprovação, constrói a peça em HTML + GSAP, renderiza com HyperFrames e confere o resultado olhando os frames e comparando o movimento com a referência. Aceita fotos e clipes da pessoa e clipes de IA do Higgsfield (só com a chave dela e depois de mostrar o custo). Use quando a pessoa pedir "faz um motion graphic", "uma abertura pro meu vídeo", "uma vinheta", "um loop pra tela", "um vídeo nesse estilo", "recria esse motion pra X", ou colar um link ou vídeo de referência e pedir algo parecido. Também quando pedir "abre a galeria de estilos" ou "atualiza a skill claude-video".
+description: Faz motion graphics com acabamento de estúdio no Claude Code, em português. A pessoa escolhe um estilo numa galeria de vídeos reais (ou cola uma referência própria), responde 5 perguntas e recebe o MP4. O Claude faz a perícia da referência (ritmo, paleta, traço, movimentos de assinatura, medidos em números), mostra cards parados para aprovação, constrói a peça em HTML + GSAP, renderiza com HyperFrames e confere o resultado olhando os frames e comparando o movimento com a referência. Aceita fotos e clipes da pessoa e clipes de IA do Higgsfield (só com a chave dela e depois de mostrar o custo). Use quando a pessoa pedir "faz um motion graphic", "uma abertura pro meu vídeo", "uma vinheta", "um loop pra tela", "um vídeo nesse estilo", "recria esse motion pra X", ou colar um link ou vídeo de referência e pedir algo parecido. Também quando a pessoa disser "legendas" (legendar um vídeo de fala com destaques neon, estilo `legendas`), ou pedir "abre a galeria de estilos" ou "atualiza a skill claude-video".
 license: MIT
 metadata:
   author: Felipe Borges
@@ -30,6 +30,11 @@ Se a pessoa pedir para **atualizar a skill**: `git -C $SKILL pull --ff-only` (ou
 instalador `bash $SKILL/instalar.sh`). Depois diga que ela precisa abrir uma conversa nova.
 
 ## Etapa A: escolher o estilo
+
+**Atalho por nome.** Se a pessoa já disser o nome de um estilo (o id da pasta em `estilos/`), pule a galeria e vá
+direto ao passo 3 com esse id. O comando mais usado: **"legendas"** (ou "estilo legendas", "legenda nesse vídeo",
+"põe legendas") → `estilos/legendas/`: legendas de fala em duas camadas, base branca palavra por palavra e
+destaques em neon. Peça o vídeo da pessoa e a transcrição com tempos (ou transcreva), e siga o `LEIA-ME.md` dele.
 
 1. Abra a galeria com o script, rodando como um comando normal (ele volta na hora; não precisa de `&`, `nohup`
    nem de rodar em segundo plano por fora):
